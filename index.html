@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Portfolio professionnel de Bourezaz Othmane - Acheteur, Gestionnaire de Stock et Chef Magasin à Alger.">
+    <title>Bourezaz Othmane | Acheteur & Gestionnaire de Stock & Chef Magasin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: #0a0f1c; 
+            color: #ffffff; 
+            line-height: 1.6; 
+            overflow-x: hidden; 
+        }
+        .container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+        @keyframes pulse-glow { 0% { box-shadow: 0 0 0 0 rgba(255, 196, 54, 0.4); } 70% { box-shadow: 0 0 0 25px rgba(255, 196, 54, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 196, 54, 0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes borderGlow { 0% { border-color: #FFC436; } 50% { border-color: #1C4D8D; } 100% { border-color: #FFC436; } }
+        @keyframes gradientFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        .top-banner { 
+            background: linear-gradient(90deg, #FFC436, #FFD700, #FFC436);
+            background-size: 200% 100%;
+            animation: gradientFlow 4s infinite;
+            color: #0a0f1c; 
+            text-align: center; 
+            padding: 10px 20px; 
+            font-weight: 700; 
+            font-size: 13px; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            z-index: 1001; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 40px; 
+            flex-wrap: wrap; 
+        }
+        .top-banner span { display: inline-flex; align-items: center; gap: 10px; }
+
+        .navbar { 
+            position: fixed; 
+            top: 48px; 
+            left: 0; 
+            right: 0; 
+            background: rgba(10, 15, 28, 0.85); 
+            backdrop-filter: blur(20px);
+            padding: 18px 40px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            z-index: 1000; 
+            border-bottom: 1px solid rgba(255, 196, 54, 0.2); 
+        }
+        .logo { font-size: 32px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px; }
+        .logo span { color: #FFC436; }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a { 
+            color: rgba(255,255,255,0.7); 
+            text-decoration: none; 
+            font-weight: 500; 
+            font-size: 14px; 
+            transition: all 0.3s; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            position: relative; 
+        }
+        .nav-links a::before { 
+            content: ''; 
+            position: absolute; 
+            bottom: -8px; 
+            left: 0; 
+            width: 0; 
+            height: 2px; 
+            background: #FFC436; 
+            transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        }
+        .nav-links a:hover { color: #ffffff; }
+        .nav-links a:hover::before { width: 100%; }
+
+        .whatsapp-float { 
+            position: fixed; 
+            bottom: 40px; 
+            right: 40px; 
+            width: 70px; 
+            height: 70px; 
+            background: linear-gradient(135deg, #25D366, #128C7E); 
+            color: white; 
+            border-radius: 30px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 38px; 
+            box-shadow: 0 20px 40px rgba(37, 211, 102, 0.3); 
+            z-index: 999; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            text-decoration: none; 
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+        .whatsapp-float:hover { 
+            transform: scale(1.15) translateY(-8px); 
+            box-shadow: 0 30px 60px rgba(37, 211, 102, 0.5); 
+            border-radius: 20px;
+        }
+
+        .hero { 
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            padding: 140px 0 80px; 
+            position: relative; 
+            overflow: hidden; 
+            background: #0a0f1c;
+        }
+        .hero::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0; 
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 196, 54, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(28, 77, 141, 0.05) 0%, transparent 50%);
+        }
+        .hero-content { 
+            width: 100%; 
+            display: grid; 
+            grid-template-columns: 1.2fr 0.8fr; 
+            gap: 60px; 
+            align-items: center; 
+            position: relative; 
+            z-index: 2; 
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 196, 54, 0.1);
+            border: 1px solid rgba(255, 196, 54, 0.3);
+            color: #FFC436;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+        .hero-text h1 { 
+            font-size: 72px; 
+            font-weight: 800; 
+            color: #ffffff; 
+            line-height: 1.1; 
+            margin-bottom: 20px; 
+            animation: fadeInUp 0.8s ease-out 0.4s forwards; 
+            opacity: 0; 
+            letter-spacing: -1px;
+        }
+        .hero-text h1 .highlight { 
+            color: #FFC436; 
+            position: relative;
+            display: inline-block;
+        }
+        .hero-text h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 196, 54, 0.2);
+            z-index: -1;
+        }
+        .hero-text .profession { 
+            font-size: 28px; 
+            font-weight: 600; 
+            color: #ffffff; 
+            margin-bottom: 25px; 
+            animation: fadeInUp 0.8s ease-out 0.6s forwards; 
+            opacity: 0; 
+        }
+        .hero-text .description { 
+            font-size: 17px; 
+            color: rgba(255,255,255,0.8); 
+            margin-bottom: 35px; 
+            max-width: 550px; 
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.8s forwards; 
+            opacity: 0; 
+        }
+        .hero-stats { 
+            display: flex; 
+            gap: 50px; 
+            margin-bottom: 40px; 
+            animation: fadeInUp 0.8s ease-out 1s forwards; 
+            opacity: 0; 
+        }
+        .stat-item { text-align: left; }
+        .stat-number { font-size: 48px; font-weight: 800; color: #FFC436; line-height: 1; }
+        .stat-label { font-size: 14px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; }
+        .btn-group { 
+            display: flex; 
+            gap: 20px; 
+            animation: fadeInUp 0.8s ease-out 1.2s forwards; 
+            opacity: 0; 
+        }
+        .btn { 
+            padding: 16px 36px; 
+            border-radius: 60px; 
+            font-weight: 600; 
+            font-size: 15px; 
+            text-decoration: none; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 12px; 
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .btn:hover::before { width: 300px; height: 300px; }
+        .btn span { position: relative; z-index: 1; }
+        .btn i { position: relative; z-index: 1; }
+        .btn-primary { 
+            background: linear-gradient(135deg, #FFC436, #FFB800); 
+            color: #0a0f1c; 
+            border: none; 
+            box-shadow: 0 10px 30px rgba(255, 196, 54, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(255, 196, 54, 0.4); }
+        .btn-outline { 
+            border: 2px solid rgba(255,255,255,0.2); 
+            color: #ffffff; 
+            background: transparent;
+        }
+        .btn-outline:hover { border-color: #FFC436; color: #FFC436; transform: translateY(-5px); }
+        .hero-image { 
+            position: relative;
+            animation: float 8s ease-in-out infinite; 
+        }
+        .hero-image .image-wrapper {
+            background: linear-gradient(145deg, rgba(255, 196, 54, 0.15), rgba(28, 77, 141, 0.1));
+            border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+            padding: 20px;
+            border: 2px solid rgba(255, 196, 54, 0.4);
+            backdrop-filter: blur(10px);
+            animation: borderGlow 4s infinite;
+        }
+        .hero-image img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+        }
+        .hero-image .floating-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: #FFC436;
+            color: #0a0f1c;
+            padding: 15px 25px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out 1.5s forwards;
+            opacity: 0;
+        }
+
+        .section { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 70px; }
+        .section-header .subtitle {
+            color: #FFC436;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+        .section-header h2 { 
+            font-size: 48px; 
+            font-weight: 800; 
+            color: #ffffff; 
+            margin-bottom: 20px; 
+            letter-spacing: -0.5px;
+        }
+        .section-header h2 span { color: #FFC436; }
+        .section-header .underline { 
+            width: 100px; 
+            height: 4px; 
+            background: linear-gradient(90deg, #FFC436, #1C4D8D); 
+            margin: 0 auto; 
+            border-radius: 4px; 
+        }
+
+        .about-content { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: start; }
+        .about-card { 
+            background: rgba(255,255,255,0.02); 
+            padding: 45px 35px; 
+            border-radius: 40px; 
+            border: 1px solid rgba(255, 196, 54, 0.15); 
+            text-align: center; 
+            backdrop-filter: blur(10px);
+            transition: all 0.4s;
+        }
+        .about-card:hover { border-color: rgba(255, 196, 54, 0.4); transform: translateY(-10px); }
+        .about-avatar { 
+            width: 180px; 
+            height: 180px; 
+            margin: 0 auto 25px; 
+            border-radius: 50%; 
+            overflow: hidden; 
+            border: 4px solid #FFC436; 
+            box-shadow: 0 20px 40px rgba(255, 196, 54, 0.2); 
+        }
+        .about-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .about-card h3 { font-size: 28px; color: #ffffff; margin-bottom: 5px; }
+        .about-card .role { color: #FFC436; font-size: 14px; margin-bottom: 25px; }
+        .badge-container { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 25px; }
+        .badge { 
+            background: rgba(255, 196, 54, 0.08); 
+            color: #FFC436; 
+            padding: 8px 18px; 
+            border-radius: 40px; 
+            font-size: 13px; 
+            font-weight: 500; 
+            border: 1px solid rgba(255, 196, 54, 0.2); 
+            transition: all 0.3s;
+        }
+        .badge:hover { background: #FFC436; color: #0a0f1c; }
+        .about-text p { margin-bottom: 25px; font-size: 16px; color: rgba(255,255,255,0.85); line-height: 1.9; }
+        .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 30px 0; }
+        .info-item { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            background: rgba(255,255,255,0.02); 
+            padding: 18px 22px; 
+            border-radius: 20px; 
+            border: 1px solid rgba(255,255,255,0.05); 
+            transition: all 0.3s;
+        }
+        .info-item:hover { background: rgba(255, 196, 54, 0.05); border-color: rgba(255, 196, 54, 0.3); }
+        .info-item i { color: #FFC436; font-size: 22px; width: 30px; }
+        .info-item span { color: rgba(255,255,255,0.9); font-size: 15px; }
+        .info-item strong { color: #FFC436; margin-left: 5px; }
+        .highlight-box { 
+            background: linear-gradient(135deg, rgba(255, 196, 54, 0.05), rgba(28, 77, 141, 0.05)); 
+            padding: 30px; 
+            border-radius: 30px; 
+            border: 1px solid rgba(255, 196, 54, 0.15); 
+            margin-top: 30px; 
+        }
+        .highlight-box p { margin-bottom: 15px; display: flex; align-items: flex-start; gap: 15px; }
+        .highlight-box i { color: #FFC436; font-size: 18px; margin-top: 3px; }
+
+        .loisirs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 25px; }
+        .loisir-item { 
+            background: rgba(255,255,255,0.02); 
+            padding: 25px; 
+            border-radius: 25px; 
+            text-align: center; 
+            border: 1px solid rgba(255,255,255,0.05); 
+            transition: all 0.4s; 
+        }
+        .loisir-item:hover { background: #FFC436; transform: translateY(-8px); }
+        .loisir-item i { font-size: 35px; color: #FFC436; margin-bottom: 15px; }
+        .loisir-item:hover i { color: #0a0f1c; }
+        .loisir-item h4 { color: #ffffff; font-size: 16px; }
+        .loisir-item:hover h4 { color: #0a0f1c; }
+
+        .functions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; margin-bottom: 50px; }
+        .function-card { 
+            background: rgba(255,255,255,0.02); 
+            border-radius: 40px; 
+            padding: 45px 30px; 
+            border: 1px solid rgba(255,255,255,0.05); 
+            transition: all 0.5s; 
+            position: relative; 
+            overflow: hidden; 
+            backdrop-filter: blur(10px);
+        }
+        .function-card::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            height: 6px; 
+            background: linear-gradient(90deg, #FFC436, #1C4D8D); 
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        .function-card:hover::before { transform: translateX(0); }
+        .function-card:hover { transform: translateY(-15px); border-color: #FFC436; box-shadow: 0 30px 60px rgba(255, 196, 54, 0.1); }
+        .function-icon { 
+            width: 90px; 
+            height: 90px; 
+            background: linear-gradient(135deg, rgba(255, 196, 54, 0.15), rgba(28, 77, 141, 0.1)); 
+            border-radius: 30px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin-bottom: 30px; 
+            transition: all 0.4s; 
+        }
+        .function-card:hover .function-icon { background: #FFC436; transform: rotate(10deg) scale(1.05); }
+        .function-card:hover .function-icon i { color: #0a0f1c; }
+        .function-icon i { font-size: 45px; color: #FFC436; transition: all 0.3s; }
+        .function-card h3 { font-size: 26px; font-weight: 700; color: #ffffff; margin-bottom: 15px; }
+        .function-card .function-subtitle { 
+            color: #FFC436; 
+            font-size: 13px; 
+            font-weight: 600; 
+            margin-bottom: 25px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+        }
+        .task-list { list-style: none; }
+        .task-list li { 
+            color: rgba(255,255,255,0.85); 
+            font-size: 14px; 
+            padding: 12px 0; 
+            border-bottom: 1px solid rgba(255,255,255,0.05); 
+            display: flex; 
+            align-items: flex-start; 
+            gap: 15px; 
+            transition: all 0.3s; 
+        }
+        .task-list li:hover { color: #FFC436; padding-left: 10px; }
+        .task-list li i { color: #FFC436; font-size: 14px; margin-top: 2px; }
+        .task-list li:last-child { border-bottom: none; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-top: 30px; }
+        .gallery-item { 
+            background: rgba(255,255,255,0.02); 
+            border-radius: 30px; 
+            overflow: hidden; 
+            border: 1px solid rgba(255,255,255,0.05); 
+            transition: all 0.5s; 
+            aspect-ratio: 1/1; 
+            backdrop-filter: blur(10px);
+        }
+        .gallery-item:hover { transform: scale(1.05) translateY(-10px); border-color: #FFC436; }
+        .gallery-placeholder { 
+            width: 100%; 
+            height: 100%; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            background: linear-gradient(135deg, rgba(255, 196, 54, 0.05), rgba(28, 77, 141, 0.05)); 
+            text-align: center; 
+            padding: 30px; 
+        }
+        .gallery-placeholder i { font-size: 50px; color: #FFC436; margin-bottom: 20px; }
+        .gallery-placeholder p { font-size: 14px; color: rgba(255,255,255,0.8); }
+
+        .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-top: 40px; }
+        .skill-category { 
+            background: rgba(255,255,255,0.02); 
+            border-radius: 30px; 
+            padding: 35px 25px; 
+            border: 1px solid rgba(255,255,255,0.05); 
+            transition: all 0.4s; 
+            backdrop-filter: blur(10px);
+        }
+        .skill-category:hover { border-color: #FFC436; background: rgba(255, 196, 54, 0.03); transform: translateY(-8px); }
+        .skill-category h4 { color: #FFC436; font-size: 20px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+        .skill-category ul { list-style: none; }
+        .skill-category li { color: rgba(255,255,255,0.85); font-size: 14px; padding: 10px 0; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.03); }
+        .skill-category li:last-child { border-bottom: none; }
+        .skill-category li i { color: #FFC436; font-size: 12px; }
+
+        .experience-timeline { display: flex; flex-direction: column; gap: 30px; }
+        .exp-item { 
+            background: rgba(255,255,255,0.02); 
+            padding: 40px; 
+            border-radius: 40px; 
+            border: 1px solid rgba(255,255,255,0.05); 
+            transition: all 0.4s; 
+            backdrop-filter: blur(10px);
+        }
+        .exp-item.current { border: 2px solid #FFC436; animation: pulse-glow 3s infinite; background: linear-gradient(135deg, rgba(255, 196, 54, 0.05), rgba(28, 77, 141, 0.03)); }
+        .exp-item:hover { border-color: #FFC436; transform: translateX(15px); }
+        .exp-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .exp-title { font-size: 26px; font-weight: 700; color: #ffffff; }
+        .exp-company { color: #FFC436; font-size: 18px; font-weight: 600; }
+        .exp-date { 
+            background: rgba(255, 196, 54, 0.1); 
+            color: #FFC436; 
+            padding: 8px 22px; 
+            border-radius: 40px; 
+            font-weight: 600; 
+            font-size: 14px; 
+            border: 1px solid rgba(255, 196, 54, 0.2);
+        }
+        .exp-date.current-badge { background: #FFC436; color: #0a0f1c; }
+        .achievement-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .achievement-list li { display: flex; align-items: flex-start; gap: 15px; color: rgba(255,255,255,0.85); font-size: 14px; }
+        .achievement-list li i { color: #FFC436; margin-top: 3px; font-size: 16px; flex-shrink: 0; }
+
+        .formations-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .formation-card { 
+            background: rgba(255,255,255,0.02); 
+            padding: 35px; 
+            border-radius: 35px; 
+            border: 1px solid rgba(255,255,255,0.05); 
+            transition: all 0.4s; 
+            backdrop-filter: blur(10px);
+        }
+        .formation-card.highlight { border: 2px solid #FFC436; }
+        .formation-card:hover { transform: translateY(-10px); border-color: #FFC436; }
+        .formation-card i { font-size: 40px; color: #FFC436; margin-bottom: 20px; }
+        .formation-card h3 { color: #ffffff; font-size: 20px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .formation-card .new-badge { background: #FFC436; color: #0a0f1c; padding: 4px 12px; border-radius: 30px; font-size: 11px; font-weight: 700; }
+        .formation-card .institution { color: #FFC436; font-size: 14px; margin-bottom: 8px; }
+        .formation-card .year { color: rgba(255,255,255,0.6); font-size: 13px; }
+
+        .contact-section { 
+            background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(28, 77, 141, 0.05)); 
+            border-radius: 50px; 
+            padding: 60px 50px; 
+            border: 1px solid rgba(255, 196, 54, 0.15); 
+            backdrop-filter: blur(10px);
+        }
+        .contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .contact-card { 
+            text-align: center; 
+            padding: 35px 20px; 
+            background: rgba(10, 15, 28, 0.5); 
+            border-radius: 30px; 
+            transition: all 0.4s; 
+            border: 1px solid rgba(255,255,255,0.05);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        a.contact-card { cursor: pointer; }
+        a.contact-card:hover { background: #FFC436; transform: translateY(-10px); }
+        a.contact-card:hover i { color: #0a0f1c; }
+        a.contact-card:hover h4 { color: #0a0f1c; }
+        a.contact-card:hover p { color: #0a0f1c; }
+        .contact-card i { font-size: 36px; color: #FFC436; margin-bottom: 20px; }
+        .contact-card h4 { color: #ffffff; font-size: 18px; margin-bottom: 12px; }
+        .contact-card p { color: rgba(255,255,255,0.7); font-size: 15px; }
+
+        footer { 
+            text-align: center; 
+            padding: 35px; 
+            color: rgba(255,255,255,0.4); 
+            border-top: 1px solid rgba(255,255,255,0.05); 
+            background: #0a0f1c;
+        }
+
+        @media (max-width: 1200px) {
+            .hero-text h1 { font-size: 58px; }
+            .functions-grid { grid-template-columns: repeat(2, 1fr); }
+            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+            .formations-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 992px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-stats { justify-content: center; }
+            .stat-item { text-align: center; }
+            .btn-group { justify-content: center; }
+            .hero-image { max-width: 400px; margin: 0 auto; }
+            .about-content { grid-template-columns: 1fr; }
+            .functions-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 20px; }
+            .nav-links { gap: 20px; }
+            .nav-links a { font-size: 12px; }
+            .hero-text h1 { font-size: 42px; }
+            .hero-text .profession { font-size: 22px; }
+            .section-header h2 { font-size: 36px; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .formations-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .achievement-list { grid-template-columns: 1fr; }
+            .exp-header { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .btn-group { flex-direction: column; }
+            .info-grid { grid-template-columns: 1fr; }
+            .top-banner { font-size: 11px; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-banner">
+        <span><i class="fas fa-shield-alt"></i> Service National : EXEMPTÉ</span>
+        <span><i class="fas fa-clock"></i> Disponible Immédiatement</span>
+    </div>
+
+    <a href="https://wa.me/213795582472" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <nav class="navbar">
+        <div class="logo">BOUREZAZ<span>.</span></div>
+        <div class="nav-links">
+            <a href="#accueil">Accueil</a>
+            <a href="#a-propos">À propos</a>
+            <a href="#fonctions">Fonctions</a>
+            <a href="#galerie">Galerie</a>
+            <a href="#competences">Compétences</a>
+            <a href="#experience">Expérience</a>
+            <a href="#formations">Formations</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section id="accueil" class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge"><i class="fas fa-briefcase"></i> Acheteur & Gestionnaire de Stock</div>
+                    <h1>Bourezaz <span class="highlight">Othmane</span></h1>
+                    <div class="profession">Acheteur · Gestionnaire de Stock · Chef Magasin</div>
+                    <p class="description">Professionnel polyvalent avec plus de 15 ans d'expérience en gestion des stocks, achats hôteliers et management d'équipe. Transformation complète des opérations logistiques.</p>
+                    <div class="hero-stats">
+                        <div class="stat-item"><div class="stat-number">15+</div><div class="stat-label">Années d'expérience</div></div>
+                        <div class="stat-item"><div class="stat-number">6</div><div class="stat-label">Magasins créés</div></div>
+                        <div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Zéro perte</div></div>
+                    </div>
+                    <div class="btn-group">
+                        <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> <span>Me contacter</span></a>
+                        <a href="#fonctions" class="btn btn-outline"><i class="fas fa-arrow-down"></i> <span>Découvrir mon travail</span></a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-wrapper">
+                        <img src="https://lh3.googleusercontent.com/sgi-eph/AMv4e_xSeSEQjZXvecucPa43WeC0ZH3Vhidm6zPaaLAID_alCN_-aUA4miNCSadKAmoI8GIsxVFQhQ9P_zx_RPEziZF1VcNd1gpt54jJsDn46oGfrxUwMoDtzn-LJIuOauJj16meKlFs1l6WWiXK3kH9opHP-rj3jGA3nw=s925" alt="Bourezaz Othmane">
+                    </div>
+                    <div class="floating-badge">
+                        <i class="fas fa-check-circle"></i> Disponible
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="a-propos" class="section">
+            <div class="section-header" data-aos="fade-up">
+                <div class="subtitle">Qui suis-je</div>
+                <h2>À <span>Propos</span></h2>
+                <div class="underline"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-card" data-aos="fade-right">
+                    <div class="about-avatar">
+                        <img src="https://lh3.googleusercontent.com/sgi-eph/AMv4e_xSeSEQjZXvecucPa43WeC0ZH3Vhidm6zPaaLAID_alCN_-aUA4miNCSadKAmoI8GIsxVFQhQ9P_zx_RPEziZF1VcNd1gpt54jJsDn46oGfrxUwMoDtzn-LJIuOauJj16meKlFs1l6WWiXK3kH9opHP-rj3jGA3nw=s925" alt="Bourezaz Othmane">
+                    </div>
+                    <h3>Bourezaz Othmane</h3>
+                    <div class="role">Acheteur · Gestionnaire · Chef Magasin</div>
+                    <div class="badge-container">
+                        <span class="badge">Gestion de Stock</span><span class="badge">Achats</span><span class="badge">HOTIX</span>
+                        <span class="badge">DLG PC STOCK</span><span class="badge">HTML/CSS</span><span class="badge">Management</span>
+                    </div>
+                    <div style="margin-top: 35px;">
+                        <h4 style="color: #ffffff; margin-bottom: 20px;"><i class="fas fa-heart" style="color: #FFC436; margin-right: 10px;"></i> Centres d'intérêt</h4>
+                        <div class="loisirs-grid">
+                            <div class="loisir-item"><i class="fas fa-plane"></i><h4>Voyages</h4></div>
+                            <div class="loisir-item"><i class="fas fa-umbrella-beach"></i><h4>Tourisme</h4></div>
+                            <div class="loisir-item"><i class="fas fa-map-marked-alt"></i><h4>Découverte</h4></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text" data-aos="fade-left">
+                    <p>Professionnel <strong style="color: #FFC436;">polyvalent et rigoureux</strong> avec une expertise confirmée en gestion des stocks, achats hôteliers et management d'équipe. Plus de 15 ans d'expérience dans l'optimisation des processus logistiques.</p>
+                    <div class="info-grid">
+                        <div class="info-item"><i class="fas fa-graduation-cap"></i><span>Niveau : <strong>1ère Année Secondaire</strong></span></div>
+                        <div class="info-item"><i class="fas fa-flag-checkered"></i><span>Service National : <strong>Exempté</strong></span></div>
+                        <div class="info-item"><i class="fas fa-user-check"></i><span>Statut : <strong>Recherche Active</strong></span></div>
+                        <div class="info-item"><i class="fas fa-calendar"></i><span>Âge : <strong>41 ans</strong></span></div>
+                    </div>
+                    <div class="highlight-box">
+                        <p><i class="fas fa-check-circle"></i> <strong>Gestion & Logistique :</strong> HOTIX · DLG PC STOCK · Inventaires · Achats · HACCP · FIFO/LIFO · ABC</p>
+                        <p><i class="fas fa-check-circle"></i> <strong>Technique :</strong> Maintenance · Soudure TIG · Plaquisterie · Conduite Mini Clark</p>
+                        <p><i class="fas fa-check-circle"></i> <strong>Développement :</strong> HTML5 · CSS3 · Design Web Responsive</p>
+                        <p><i class="fas fa-check-circle"></i> <strong>Mobilité :</strong> Véhicule personnel · Mini Clark</p>
+                        <p><i class="fas fa-check-circle"></i> <strong>Langues :</strong> Arabe (Natif) · Français (Moyen) · Anglais (Moyen)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="fonctions" class="section">
+            <div class="section-header" data-aos="fade-up">
+                <div class="subtitle">Expertise</div>
+                <h2>Mes <span>Fonctions</span></h2>
+                <div class="underline"></div>
+            </div>
+            <div class="functions-grid">
+                <div class="function-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="function-icon"><i class="fas fa-cart-shopping"></i></div>
+                    <h3>Fonction Acheteur</h3>
+                    <div class="function-subtitle">Gestion des Approvisionnements</div>
+                    <ul class="task-list">
+                        <li><i class="fas fa-check-circle"></i> Recherche et sélection fournisseurs</li>
+                        <li><i class="fas fa-check-circle"></i> Négociation prix et conditions</li>
+                        <li><i class="fas fa-check-circle"></i> Bons de commande</li>
+                        <li><i class="fas fa-check-circle"></i> Suivi et relances</li>
+                        <li><i class="fas fa-check-circle"></i> Gestion problèmes de paiement</li>
+                        <li><i class="fas fa-check-circle"></i> Achat équipements</li>
+                        <li><i class="fas fa-check-circle"></i> Réception et contrôle</li>
+                        <li><i class="fas fa-check-circle"></i> Saisie factures</li>
+                        <li><i class="fas fa-check-circle"></i> Rapprochement achats/consommation</li>
+                        <li><i class="fas fa-check-circle"></i> Création documents (Bon achat, PV Casse)</li>
+                    </ul>
+                </div>
+                <div class="function-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="function-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Gestionnaire de Stock</h3>
+                    <div class="function-subtitle">Pilotage et Optimisation</div>
+                    <ul class="task-list">
+                        <li><i class="fas fa-check-circle"></i> Gestion sur HOTIX et DLG PC STOCK</li>
+                        <li><i class="fas fa-check-circle"></i> Inventaires mensuels</li>
+                        <li><i class="fas fa-check-circle"></i> Régulation écarts d'inventaire +/-</li>
+                        <li><i class="fas fa-check-circle"></i> Rapprochement physique/théorique</li>
+                        <li><i class="fas fa-check-circle"></i> Cahier d'Inventaire annuel</li>
+                        <li><i class="fas fa-check-circle"></i> Classification ABC</li>
+                        <li><i class="fas fa-check-circle"></i> Suivi péremption (FIFO/LIFO)</li>
+                        <li><i class="fas fa-check-circle"></i> Rapports consommation</li>
+                        <li><i class="fas fa-check-circle"></i> Élimination pertes et vols</li>
+                        <li><i class="fas fa-check-circle"></i> Rapprochement contrôle de gestion</li>
+                    </ul>
+                </div>
+                <div class="function-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="function-icon"><i class="fas fa-warehouse"></i></div>
+                    <h3>Chef Magasin</h3>
+                    <div class="function-subtitle">Management et Organisation</div>
+                    <ul class="task-list">
+                        <li><i class="fas fa-check-circle"></i> Création et structuration magasins</li>
+                        <li><i class="fas fa-check-circle"></i> 6 magasins créés</li>
+                        <li><i class="fas fa-check-circle"></i> Management et supervision</li>
+                        <li><i class="fas fa-check-circle"></i> Organisation selon HACCP</li>
+                        <li><i class="fas fa-check-circle"></i> Gestion 900+ références</li>
+                        <li><i class="fas fa-check-circle"></i> Réception et rangement</li>
+                        <li><i class="fas fa-check-circle"></i> Saisie bons de sortie</li>
+                        <li><i class="fas fa-check-circle"></i> Distribution aux services</li>
+                        <li><i class="fas fa-check-circle"></i> Conduite Mini Clark</li>
+                        <li><i class="fas fa-check-circle"></i> Formation stagiaires</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="galerie" class="section">
+            <div class="section-header" data-aos="fade-up">
+                <div class="subtitle">Portfolio</div>
+                <h2>Galerie <span>Photos</span></h2>
+                <div class="underline"></div>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100"><div class="gallery-placeholder"><i class="fas fa-warehouse"></i><p>Organisation magasin<br>Hôtel Ralf</p></div></div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="150"><div class="gallery-placeholder"><i class="fas fa-boxes"></i><p>Gestion des stocks<br>Réception marchandises</p></div></div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200"><div class="gallery-placeholder"><i class="fas fa-clipboard-list"></i><p>Inventaire mensuel<br>Contrôle des écarts</p></div></div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="250"><div class="gallery-placeholder"><i class="fas fa-users"></i><p>Formation stagiaires<br>Gestion de stock</p></div></div>
+            </div>
+        </section>
+
+        <section id="competences" class="section">
+            <div class="section-header" data-aos="fade-up">
+                <div class="subtitle">Savoir-faire</div>
+                <h2>Compétences <span>Techniques</span></h2>
+                <div class="underline"></div>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="100"><h4><i class="fas fa-laptop"></i> Logiciels de Gestion</h4><ul><li><i class="fas fa-check"></i> HOTIX</li><li><i class="fas fa-check"></i> DLG PC STOCK</li><li><i class="fas fa-check"></i> Excel (Avancé)</li><li><i class="fas fa-check"></i> Word · PowerPoint</li></ul></div>
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="150"><h4><i class="fas fa-code"></i> Développement Web</h4><ul><li><i class="fas fa-check"></i> HTML5</li><li><i class="fas fa-check"></i> CSS3</li><li><i class="fas fa-check"></i> Design Web Responsive</li><li><i class="fas fa-check"></i> Montage Vidéo</li></ul></div>
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="200"><h4><i class="fas fa-tools"></i> Technique & Industrie</h4><ul><li><i class="fas fa-check"></i> Maintenance polyvalente</li><li><i class="fas fa-check"></i> Soudure TIG</li><li><i class="fas fa-check"></i> Plaquisterie</li><li><i class="fas fa-check"></i> Conduite Mini Clark</li></ul></div>
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="250"><h4><i class="fas fa-star"></i> Atouts Personnels</h4><ul><li><i class="fas fa-check"></i> Résolution de problèmes</li><li><i class="fas fa-check"></i> Apprentissage rapide</li><li><i class="fas fa-check"></i> Créativité</li><li><i class="fas fa-check"></i> Leadership</li></ul></div>
+            </div>
+        </section>
+
+        <section id="experience" class="section">
+            <div class="section-header" data-aos="fade-up">
+                <div class="subtitle">Parcours</div>
+                <h2>Expérience <span>Professionnelle</span></h2>
+                <div class="underline"></div>
+            </div>
+            <div class="experience-timeline">
+                <div class="exp-item current" data-aos="fade-right">
+                    <div class="exp-header"><div><div class="exp-title">Acheteur & Gestionnaire de Stock & Chef Magasin</div><div class="exp-company">Hôtel Ralf · Alger</div></div><div class="exp-date current-badge">2025 – Présent</div></div>
+                    <ul class="achievement-list">
+                        <li><i class="fas fa-check-circle"></i> Création de 6 magasins structurés (Alimentaire, Boissons, Détergent, Bureautique, Vaisselle, Linge)</li>
+                        <li><i class="fas fa-check-circle"></i> Élimination totale des pertes et vols</li>
+                        <li><i class="fas fa-check-circle"></i> Régulation des écarts d'inventaire +/-</li>
+                        <li><i class="fas fa-check-circle"></i> Création documents : Bon sortie, Bon achat, PV Casse</li>
+                        <li><i class="fas fa-check-circle"></i> Achat équipements (Rayonnage, Chariots, Frigo Positive...)</li>
+                        <li><i class="fas fa-check-circle"></i> Mise en conformité HACCP pour le stockage</li>
+                        <li><i class="fas fa-check-circle"></i> Formation de stagiaires en Gestion de Stock</li>
+                        <li><i class="fas fa-check-circle"></i> Rapprochement achats/consommation avec comptabilité</li>
+                        <li><i class="fas fa-check-circle"></i> Cahier d'Inventaire annuel et inventaires mensuels</li>
+                    </ul>
+                </div>
+                <div class="exp-item" data-aos="fade-right" data-aos-delay="100">
+                    <div class="exp-header"><div><div class="exp-title">Agent Technique Polyvalent</div><div class="exp-company">Hôtel Hani · Bab Ezzouar</div></div><div class="exp-date">Mars 2022 – Août 2025</div></div>
+                    <ul class="achievement-list">
+                        <li><i class="fas fa-check-circle"></i> Maintenance quotidienne des installations techniques (plomberie, électricité, climatisation)</li>
+                        <li><i class="fas fa-check-circle"></i> Réduction des pannes de 20% grâce à la maintenance préventive</li>
+                        <li><i class="fas fa-check-circle"></i> Supervision des équipements techniques de l'hôtel</li>
+                        <li><i class="fas fa-check-circle"></i> Intervention rapide sur les urgences techniques</li>
+                        <li><i class="fas fa-check-circle"></i> Gestion du matériel technique et des pièces de rechange</li>
+                        <li><i class="fas fa-check-circle"></i> Coordination avec les sous-traitants pour les grosses réparations</li>
+                    </ul>
+                </div>
+                <div class="exp-item" data-aos="fade-right" data-aos-delay="200">
+                    <div class="exp-header"><div><div class="exp-title">Magasinier / Gestionnaire de Stock</div><div class="exp-company">Hôtel Hani · Bab Ezzouar</div></div><div class="exp-date">Août 2018 – Mars 2022</div></div>
+                    <ul class="achievement-list">
+                        <li><i class="fas fa-check-circle"></i> Gestion et organisation de 900+ articles sur les rayons selon normes HACCP</li>
+                        <li><i class="fas fa-check-circle"></i> Préparation des bons de commande et suivi des approvisionnements</li>
+                        <li><i class="fas fa-check-circle"></i> Réception des marchandises et contrôle qualité/quantité</li>
+                        <li><i class="fas fa-check-circle"></i> Saisie des factures et bons de sortie sur HOTIX et DLGC</li>
+                        <li><i class="fas fa-check-circle"></i> Rapports de consommation mensuelle par service</li>
+                        <li><i class="fas fa-check-circle"></i> Rapprochement entre inventaire physique et théorique</li>
+                        <li><i class="fas fa-check-circle"></i> Suivi des dates de péremption et rotation des stocks (FIFO/LIFO)</li>
+                        <li><i class="fas fa-check-circle"></i> Application de la méthode ABC pour optimisation des stocks</li>
+                        <li><i class="fas fa-check-circle"></i> Réduction des écarts d'inventaire de 15%</li>
+                    </ul>
+                </div>
+                <div class="exp-item" data-aos="fade-right" data-aos-delay="300">
+                    <div class="exp-header"><div><div class="exp-title">Plaquiste / Décorateur</div><div class="exp-company">Hôtel Hani (Projet)</div></div><div class="exp-date">Juin 2014 – Juillet 2016</div></div>
+                    <ul class="achievement-list">
+                        <li><i class="fas fa-check-circle"></i> Installation de plafonds suspendus (BA13, PVC) et cloisons sèches</li>
+                        <li><i class="fas fa-check-circle"></i> Travaux de décoration intérieure et finitions</li>
+                        <li><i class="fas fa-check-circle"></i> Rénovation complète de 100 chambres et espaces communs</li>
+                        <li><i class="fas fa-check-circle"></i> Pose de revêtements muraux et sols</li>
+                        <li><i class="fas fa-check-circle"></i> Amélioration de la finition et de l'esthétique des espaces</li>
+                        <li><i class="fas fa-check-circle"></i> Coordination avec les autres corps de métier</li>
+                        <li><i class="fas fa-check-circle"></i> Gestion des matériaux et respect des délais</li>
+                    </ul>
+                </div>
+                <div class="exp-item" data-aos="fade-right" data-aos-delay="400">
+                    <div class="exp-header"><div><div class="exp-title">Soudeur Pipeline NIV 5</div><div class="exp-company">GTP · Hassi Messaoud</div></div><div class="exp-date">Déc 2013 – Juin 2014</div></div>
+                    <ul class="achievement-list">
+                        <li><i class="fas fa-check-circle"></i> Soudure TIG sur pipelines acier carbone et inox selon normes industrielles</li>
+                        <li><i class="fas fa-check-circle"></i> Assemblage et réparation de pipelines pétroliers</li>
+                        <li><i class="fas fa-check-circle"></i> Livraison des sections de pipeline dans les délais avec 100% conformité qualité</li>
+                        <li><i class="fas fa-check-circle"></i> Contrôle visuel et dimensionnel des soudures</li>
+                        <li><i class="fas fa-check-circle"></i> Respect strict des normes de sécurité en zone pétrolière</li>
+                        <li><i class="fas fa-check-circle"></i> Travail en équipe sur chantier industriel</li>
+                        <li><i class="fas fa-check-circle"></i> Lecture et interprétation des plans et schémas techniques</li>
+                    </ul>
+                </div>
+                <div class="exp-item" data-aos="fade-right" data-aos-delay="500">
+                    <div class="exp-header"><div><div class="exp-title">Soudeur Naval</div><div class="exp-company">ERENAV · Port d'Alger</div></div><div class="exp-date">Fév 2009 – Juil 2012</div></div>
+                    <ul class="achievement-list">
+                        <li><i class="fas fa-check-circle"></i> Réparation et assemblage de pièces de navires (coques, structures métalliques)</li>
+                        <li><i class="fas fa-check-circle"></i> Soudure sur différents types d'aciers marins</li>
+                        <li><i class="fas fa-check-circle"></i> Participation à plus de 20 projets navals avec succès technique total</li>
+                        <li><i class="fas fa-check-circle"></i> Travail en cale sèche et à flot</li>
+                        <li><i class="fas fa-check-circle"></i> Respect des normes de sécurité maritime et industrielle</li>
+                        <li><i class="fas fa-check-circle"></i> Maintenance et réparation des équipements de soudure</li>
+                        <li><i class="fas fa-check-circle"></i> Collaboration avec les équipes de mécaniciens et chaudronniers</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="formations" class="section">
+            <div class="section-header" data-aos="fade-up">
+                <div class="subtitle">Certifications</div>
+                <h2>Formations & <span>Diplômes</span></h2>
+                <div class="underline"></div>
+            </div>
+            <div class="formations-grid">
+                <div class="formation-card highlight" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fas fa-certificate"></i>
+                    <h3>DLG PC STOCK <span class="new-badge">2026</span></h3>
+                    <div class="institution">Centre de Formation</div>
+                    <div class="year">Attestation obtenue</div>
+                </div>
+                <div class="formation-card" data-aos="zoom-in" data-aos-delay="150">
+                    <i class="fas fa-laptop"></i>
+                    <h3>Gestion des Stocks (HOTIX)</h3>
+                    <div class="institution">Service et Solutions Informatique</div>
+                    <div class="year">2018 · Bab Ezzouar</div>
+                </div>
+                <div class="formation-card" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-welder"></i>
+                    <h3>Soudage TIG Inox & Carbone</h3>
+                    <div class="institution">École Famme Bleue · Alger</div>
+                    <div class="year">2013</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="section-header" data-aos="fade-up">
+                <div class="subtitle">Contact</div>
+                <h2>Me <span>Contacter</span></h2>
+                <div class="underline"></div>
+            </div>
+            <div class="contact-section" data-aos="fade-up">
+                <div class="contact-grid">
+                    <div class="contact-card"><i class="fas fa-map-marker-alt"></i><h4>Adresse</h4><p>Cité Zerhouni Mokhtar AADL Bt14 N°4<br>Mohammadia · Alger (16000)</p></div>
+                    <a href="tel:+213795582472" class="contact-card"><i class="fas fa-phone"></i><h4>Téléphone</h4><p>07 95 58 24 72</p></a>
+                    <a href="mailto:Bourezaz.work@gmail.com" class="contact-card"><i class="fas fa-envelope"></i><h4>Email</h4><p>Bourezaz.work@gmail.com</p></a>
+                    <div class="contact-card"><i class="fas fa-id-card"></i><h4>Informations</h4><p>41 ans · Marié, 1 enfant<br>Mini Clark · Véhicule</p></div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;" data-aos="fade-up">
+                <a href="https://wa.me/213795582472" target="_blank" style="background: linear-gradient(135deg, #25D366, #128C7E); color: white; padding: 20px 50px; border-radius: 60px; display: inline-flex; align-items: center; gap: 15px; text-decoration: none; font-weight: 700; font-size: 18px; transition: all 0.4s; box-shadow: 0 20px 40px rgba(37, 211, 102, 0.3);">
+                    <i class="fab fa-whatsapp" style="font-size: 28px;"></i> Contactez-moi sur WhatsApp
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2026 · Bourezaz Othmane · Acheteur · Gestionnaire de Stock · Chef Magasin</p>
+        <p style="margin-top: 15px; font-size: 13px;">
+            <i class="fas fa-circle" style="color: #FFC436; font-size: 8px; margin: 0 8px;"></i> Arabe (Natif) 
+            <i class="fas fa-circle" style="color: #FFC436; font-size: 8px; margin: 0 8px;"></i> Français (Moyen) 
+            <i class="fas fa-circle" style="color: #FFC436; font-size: 8px; margin: 0 8px;"></i> Anglais (Moyen)
+        </p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100 });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({ top: target.offsetTop - 100, behavior: 'smooth' });
+                }
+            });
+        });
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 15, 28, 0.95)';
+                navbar.style.boxShadow = '0 10px 40px rgba(0,0,0,0.3)';
+            } else {
+                navbar.style.background = 'rgba(10, 15, 28, 0.85)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
